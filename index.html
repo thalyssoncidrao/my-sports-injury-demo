@@ -3037,7 +3037,7 @@ function answer(q){
  if(/^(no|não|nao|non|nein)[!. ]*$/.test(l))return {en:"No problem. I'm here if you need anything.",pt:"Sem problema. Tô aqui se precisar de algo.",es:"Sin problema. Estoy aquí si necesitas algo.",fr:"Pas de souci. Je suis là si besoin.",de:"Kein Problem. Ich bin da, falls Sie etwas brauchen.",it:"Nessun problema. Sono qui se ti serve qualcosa."}[lang];
  return t().unknown;
 }
-function sendMsg(){var i=document.getElementById('sam2-in');var v=i.value.trim();if(!v)return;add(v,'u');i.value='';i.focus();setTimeout(function(){var r=answer(v);if(r)add(r);},350);}
+function sendMsg(){var i=document.getElementById('sam2-in');var v=i.value.trim();if(!v)return;add(v,'u');i.value='';i.focus();var tp=add('•••');tp.style.opacity='.6';setTimeout(function(){tp.remove();var r=answer(v);if(r)add(r);},700+Math.random()*900);}
 document.getElementById('sam2-send').addEventListener('click',sendMsg);
 document.getElementById('sam2-in').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendMsg();}});
 document.getElementById('sam2-form').onsubmit=function(e){e.preventDefault();sendMsg();};
